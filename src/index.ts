@@ -1,3 +1,3 @@
-import { price } from './task1.js';
+import normalizeData from './task2.js';
 
-console.log(price);
+console.log(normalizeData);
