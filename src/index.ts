@@ -1,9 +1,10 @@
 import { weatherData } from './weatherData';
 import { createVolumeRegulator, createWeatherButtons } from './utils';
+import { IWeatherData } from './interfaces';
 
 import './index.scss';
 
-const root = document.querySelector('#app-container');
+const root = document.querySelector('#app-container') as HTMLDivElement;
 
 const buttonsContainer = createWeatherButtons(weatherData);
 
@@ -15,10 +16,12 @@ root.appendChild(volumeRegulator);
 const audio = new Audio();
 audio.loop = true;
 
-let soundId = null;
+let soundId: string | null = null;
 
-buttonsContainer.addEventListener('click', event => {
-  const button = event.target.closest('.button');
+buttonsContainer.addEventListener('click', (event: MouseEvent) => {
+  const button = (event.target as HTMLElement).closest(
+    '.button'
+  ) as HTMLButtonElement | null;
   const id = button?.id;
 
   if (!id) {
@@ -26,7 +29,11 @@ buttonsContainer.addEventListener('click', event => {
   }
 
   if (soundId != id) {
-    const currentWeather = weatherData.find(weather => weather.id === id);
+    const currentWeather = weatherData.find(
+      (weather: IWeatherData) => weather.id === id
+    );
+
+    if (!currentWeather) return;
 
     soundId = id;
     audio.pause();
@@ -43,6 +50,6 @@ buttonsContainer.addEventListener('click', event => {
   }
 });
 
-volumeRegulator.addEventListener('input', ({ target: { value } }) => {
-  audio.volume = Number(value) / 100;
+volumeRegulator.addEventListener('input', (event: Event) => {
+  audio.volume = Number((event.target as HTMLInputElement).value) / 100;
 });
