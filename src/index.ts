@@ -1,3 +1,3 @@
-import normalizeData from './task2.js';
+import { getData } from './task3.js';
 
-console.log(normalizeData);
+console.log(getData);

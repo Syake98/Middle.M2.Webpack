@@ -1,7 +1,7 @@
 {
-  "name": "m3_ts_t2",
+  "name": "m3_ts_t3",
   "version": "1.0.0",
-  "description": "task1",
+  "description": "task3",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
